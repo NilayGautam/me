@@ -31,7 +31,7 @@ const projects = [
   },
   {
     name: "Ticket to Ride Calculator",
-    description: "Snap a photo of the finished board and get everyone's final score.",
+    description: "A simple computer vision calculator for Ticket to Ride end-of-game totals.",
     href: "/wip",
     status: "In progress",
   },
@@ -91,7 +91,10 @@ export default async function HomePage() {
                 className="group grid gap-3 py-8 sm:grid-cols-12 sm:items-center sm:gap-6"
               >
                 <span className="sm:col-span-4">
-                  <ProjectLogo name={project.name} className="text-[2.5rem]" />
+                  <ProjectLogo
+                    name={project.name}
+                    className="text-[clamp(2rem,14vw_-_0.5rem,2.5rem)] sm:text-[clamp(1.25rem,4.6vw_-_7px,2.5rem)]"
+                  />
                 </span>
                 <span className="text-muted sm:col-span-6">{project.description}</span>
                 <span className="flex items-center justify-between gap-4 sm:col-span-2 sm:justify-end">

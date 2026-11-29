@@ -19,7 +19,7 @@ export default function CrosswalkPage() {
       <div>
         <Tag accent>Live</Tag>
         <h1 className="mt-6">
-          <ProjectLogo name="Crosswalk" className="text-[clamp(2.75rem,2rem+2.6vw,4.25rem)]" />
+          <ProjectLogo name="Crosswalk" className="text-[clamp(2.25rem,1.75rem_+_3vw,4.25rem)]" />
         </h1>
         <p className="mt-6 max-w-reading text-lead text-muted">
           Put your datasets on a canvas and describe the file you want. Confirm a plan you can see,

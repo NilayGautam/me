@@ -19,7 +19,7 @@ export default function StepwisePage() {
       <div>
         <Tag accent>Live</Tag>
         <h1 className="mt-6">
-          <ProjectLogo name="Stepwise" className="text-[clamp(2.75rem,2rem+2.6vw,4.25rem)]" />
+          <ProjectLogo name="Stepwise" className="text-[clamp(2.25rem,1.75rem_+_3vw,4.25rem)]" />
         </h1>
         <p className="mt-6 max-w-reading text-lead text-muted">
           Upload a long lab manual and follow short steps that ask for each answer once. When you're

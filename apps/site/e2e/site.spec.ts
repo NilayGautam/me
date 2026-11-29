@@ -55,6 +55,42 @@ test.describe("home", () => {
     await expect(open).toHaveAttribute("target", "_blank");
   });
 
+  test("project logos fit their column at every width and are full size from lg up", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const projects = page.getByRole("region", { name: "Projects" }).getByRole("link");
+    for (let width = 320; width <= 1280; width += 16) {
+      await page.setViewportSize({ width, height: 900 });
+      const fits = await projects.evaluateAll((links) =>
+        links.map((link) => {
+          const column = link.firstElementChild as HTMLElement;
+          const logo = column.firstElementChild as HTMLElement;
+          return {
+            name: column.textContent,
+            overhang: logo.getBoundingClientRect().right - column.getBoundingClientRect().right,
+            fontSize: getComputedStyle(logo).fontSize,
+          };
+        }),
+      );
+      for (const fit of fits.slice(0, 2)) {
+        expect(fit.overhang, `${fit.name} at ${width}px`).toBeLessThanOrEqual(0);
+        if (width >= 1024) expect(fit.fontSize, `${fit.name} at ${width}px`).toBe("40px");
+      }
+    }
+    for (const path of ["/stepwise/", "/crosswalk/"]) {
+      await page.goto(path);
+      for (const width of [320, 360, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        const overhang = await page.getByRole("heading", { level: 1 }).evaluate((h1) => {
+          const logo = h1.firstElementChild as HTMLElement;
+          return logo.getBoundingClientRect().right - h1.getBoundingClientRect().right;
+        });
+        expect(overhang, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+      }
+    }
+  });
+
   test("placeholder project leads to the work in progress page", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: /Ticket to Ride Calculator/ }).click();
