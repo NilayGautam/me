@@ -62,7 +62,7 @@ The current example is Crosswalk, a research tool meant to replace Nilay's own r
 - Copy: `content/about.md` (placeholder), `content/now.md`, and `content/experience/*.md` (three roles).
 - Essays: only `content/essays/sample-essay.mdx`, a format sample marked `sample: true`.
 - Projects: Stepwise and Crosswalk are live at `stepwise.nilaygautam.com` and `crosswalk.nilaygautam.com`, with pages at `/stepwise` and `/crosswalk`. Ticket to Ride Calculator is still in progress and links to `/wip`.
-- Logos: the company logos on Experience, in `apps/site/public/logos/`, and the Stepwise and Crosswalk wordmarks, outlined into SVG in `apps/site/src/components/project-logo.tsx`.
+- Logos: the company logos on Experience, in `apps/site/public/logos/`, and the Stepwise and Crosswalk logos, copied as SVG vectors into `apps/site/src/components/project-logo.tsx`.
 - No testimonials, metrics, or press exist. Do not invent them.
 
 ## Product Principles
