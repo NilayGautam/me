@@ -9,6 +9,7 @@ const pages = [
   "/essays/sample-essay/",
   "/wip/",
   "/stepwise/",
+  "/crosswalk/",
 ];
 
 test.describe("home", () => {
@@ -44,15 +45,22 @@ test.describe("home", () => {
     await expect(open).toHaveAttribute("target", "_blank");
   });
 
+  test("Crosswalk leads to its page, which links out to the live app", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: /^Crosswalk/ }).click();
+    await expect(page).toHaveURL("/crosswalk/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Crosswalk");
+    const open = page.getByRole("link", { name: /Open Crosswalk/ });
+    await expect(open).toHaveAttribute("href", "https://crosswalk.nilaygautam.com");
+    await expect(open).toHaveAttribute("target", "_blank");
+  });
+
   test("placeholder project leads to the work in progress page", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /Research script builder/ }).click();
+    await page.getByRole("link", { name: /Ticket to Ride Calculator/ }).click();
     await expect(page).toHaveURL("/wip/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Research script builder");
-    await expect(page.getByRole("link", { name: /How I'm building it/ })).toHaveAttribute(
-      "href",
-      "/experience/",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ticket to Ride Calculator");
+    await expect(page.getByText(/end-of-game total/)).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 });
@@ -238,9 +246,10 @@ const sharePreviews = [
     image: "/essays/sample-essay/og.png",
   },
   { path: "/stepwise/", title: "Stepwise | Nilay Gautam", type: "website", image: "/og.png" },
+  { path: "/crosswalk/", title: "Crosswalk | Nilay Gautam", type: "website", image: "/og.png" },
   {
     path: "/wip/",
-    title: "Research script builder | Nilay Gautam",
+    title: "Ticket to Ride Calculator | Nilay Gautam",
     type: "website",
     image: "/og.png",
   },

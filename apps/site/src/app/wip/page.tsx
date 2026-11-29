@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = {
   ...pageMetadata({
     path: "/wip/",
-    title: "Research script builder",
+    title: "Ticket to Ride Calculator",
     description:
-      "A tool that turns the data you have and the result you want into a script. Still being built.",
+      "Take a photo of a finished Ticket to Ride board and get every player's final score. Still being built.",
   }),
   robots: { index: false, follow: true },
 };
@@ -19,23 +19,18 @@ export default function WorkInProgressPage() {
       <div>
         <Tag accent>In progress</Tag>
         <h1 className="mt-6 max-w-[16ch] font-bold font-display text-title text-fg">
-          Research script builder
+          Ticket to Ride Calculator
         </h1>
         <p className="mt-6 max-w-reading text-lead text-muted">
-          Describe the data you have and the result you want, and get back a script that does the
-          work. I'm building it first for my professor at Iowa State, so researchers can link and
-          enrich datasets without writing code.
+          A simple computer vision calculator for the end of a game of Ticket to Ride. Take a photo
+          of the board and it works out everyone's end-of-game total, so nobody has to tally it by
+          hand.
         </p>
         <p className="mt-4 max-w-reading text-muted">
           It isn't live yet. When it ships, it will run on its own subdomain of nilaygautam.com.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="/experience" arrow>
-            How I'm building it
-          </ButtonLink>
-          <ButtonLink href="/" variant="secondary">
-            Back home
-          </ButtonLink>
+          <ButtonLink href="/">Back home</ButtonLink>
         </div>
       </div>
     </Section>

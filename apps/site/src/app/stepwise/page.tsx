@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProjectLogo } from "@/components/project-logo";
 import { ButtonExternal, ButtonLink, Section, Tag } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -17,7 +18,9 @@ export default function StepwisePage() {
     <Section className="flex flex-1 flex-col justify-center">
       <div>
         <Tag accent>Live</Tag>
-        <h1 className="mt-6 max-w-[16ch] font-bold font-display text-title text-fg">Stepwise</h1>
+        <h1 className="mt-6">
+          <ProjectLogo name="Stepwise" className="text-[clamp(2.75rem,2rem+2.6vw,4.25rem)]" />
+        </h1>
         <p className="mt-6 max-w-reading text-lead text-muted">
           Upload a long lab manual and follow short steps that ask for each answer once. When you're
           done, download the original file with every answer in the right place.
