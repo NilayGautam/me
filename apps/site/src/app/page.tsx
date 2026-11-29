@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactButton } from "@/components/contact-button";
 import { ArrowRight } from "@/components/icons";
 import { Portrait } from "@/components/portrait";
+import { ProjectLogo } from "@/components/project-logo";
 import { ButtonLink, Section, SectionHeading, Tag } from "@/components/ui";
 import { getAbout, getExperience, getNow, workLine } from "@/lib/content";
 import { formatDate } from "@/lib/format";
@@ -22,9 +23,15 @@ const projects = [
     status: "Live",
   },
   {
-    name: "Research script builder",
+    name: "Crosswalk",
     description:
-      "Describe the data you have and the result you want. Get back a script that does the work.",
+      "Put your datasets on a canvas, describe the file you want, and get it back without writing code.",
+    href: "/crosswalk",
+    status: "Live",
+  },
+  {
+    name: "Ticket to Ride Calculator",
+    description: "A simple computer vision calculator for Ticket to Ride end-of-game totals.",
     href: "/wip",
     status: "In progress",
   },
@@ -81,10 +88,13 @@ export default async function HomePage() {
             <li key={project.name} className="border-line border-b">
               <Link
                 href={project.href}
-                className="group grid gap-3 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                className="group grid gap-3 py-8 sm:grid-cols-12 sm:items-center sm:gap-6"
               >
-                <span className="font-medium text-2xl text-fg tracking-tight transition-colors duration-fast sm:col-span-4">
-                  {project.name}
+                <span className="sm:col-span-4">
+                  <ProjectLogo
+                    name={project.name}
+                    className="text-[clamp(2rem,14vw_-_0.5rem,2.5rem)] sm:text-[clamp(1.25rem,4.6vw_-_7px,2.5rem)]"
+                  />
                 </span>
                 <span className="text-muted sm:col-span-6">{project.description}</span>
                 <span className="flex items-center justify-between gap-4 sm:col-span-2 sm:justify-end">
