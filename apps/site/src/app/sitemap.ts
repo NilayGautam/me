@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const essays = await getEssays({ includeSamples: false });
-  const pages = ["/", "/about/", "/experience/", "/essays/"].map((path) => ({
+  const pages = ["/", "/about/", "/experience/", "/essays/", "/stepwise/"].map((path) => ({
     url: `${site.url}${path}`,
   }));
   return [

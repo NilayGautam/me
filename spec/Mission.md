@@ -52,6 +52,7 @@ It is reached from the button in the hero.
 | Experience       | `/experience`    | A list of my experiences that works as a live resume. No PDF and no separate resume page. |
 | Essays           | `/essays`        | A dated list of essays.                                                                   |
 | Essay            | `/essays/<slug>` | A single essay.                                                                           |
+| Stepwise         | `/stepwise`      | What Stepwise does, with a button to the live app on its subdomain.                       |
 | Work in progress | `/wip`           | The in-progress project's page until it ships on its own subdomain.                       |
 
 ### Contact
@@ -65,7 +66,8 @@ It is reached from the button in the hero.
 ### Projects
 
 Each project runs live on its own subdomain, for example `project.nilaygautam.com`.
-Until the first project ships, the projects section lists it by name as in progress and links to `/wip`.
+The projects section links each live project to its page on this site, which links out to the live app.
+A project that has not shipped yet is listed by name as in progress and links to `/wip`.
 
 ### Photo
 

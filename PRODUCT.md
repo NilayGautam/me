@@ -38,7 +38,7 @@ The current example is a research tool meant to replace Nilay's own role by turn
 
 ## Capabilities and Constraints
 
-- Pages: home (hero, projects, Now), About (reached from a hero button, not the nav), Experience, Essays, and a work-in-progress page.
+- Pages: home (hero, projects, Now), About (reached from a hero button, not the nav), Experience, Essays, a page for each project, and a work-in-progress page.
 - Top nav holds only Experience and Essays.
 - Contact: the footer shows "Contact: hello@nilaygautam.com", and clicking the address copies it. The hero Contact button opens into the address and copies it too. No mailto links and no contact form.
 - No copyright line: copyright applies automatically without a notice.
@@ -47,7 +47,7 @@ The current example is a research tool meant to replace Nilay's own role by turn
 - The main site is a static export on Cloudflare Workers. DNS and email are on Cloudflare too.
 - Stack and engineering rules live in `spec/Tech.md`. Copy lives in `content/` and `apps/site/src/site.ts`.
 - No CMS, no comments, no cookie-banner analytics, and no newsletter in v1.
-- Undecided: the first real project, the first real essay, and the personal line in About.
+- Undecided: the first real essay and the personal line in About.
 
 ## Brand Commitments
 
@@ -61,7 +61,7 @@ The current example is a research tool meant to replace Nilay's own role by turn
 - Hero photo: `apps/site/assets/portrait-source.jpg`, showing Nilay on a beach with two beagles.
 - Copy: `content/about.md` (placeholder), `content/now.md`, and `content/experience/*.md` (three roles).
 - Essays: only `content/essays/sample-essay.mdx`, a format sample marked `sample: true`.
-- Projects: none shipped yet. The home page shows one placeholder that links to `/wip`.
+- Projects: Stepwise is live at `stepwise.nilaygautam.com`, with its page at `/stepwise`. The Research script builder is still in progress and links to `/wip`.
 - Logos: only the company logos on Experience, in `apps/site/public/logos/`.
 - No testimonials, metrics, or press exist. Do not invent them.
 
