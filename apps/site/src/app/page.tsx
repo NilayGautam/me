@@ -12,8 +12,15 @@ import { site } from "@/site";
 
 export const metadata: Metadata = pageMetadata({ path: "/" });
 
-/** Until the first project ships, the projects list holds one placeholder that leads to /wip. */
+/** Each project leads to its own page on this site, which links out to where it runs. */
 const projects = [
+  {
+    name: "Stepwise",
+    description:
+      "Upload a long lab manual, answer it in short steps, and download the original with every answer in place.",
+    href: "/stepwise",
+    status: "Live",
+  },
   {
     name: "Research script builder",
     description:

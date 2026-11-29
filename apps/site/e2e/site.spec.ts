@@ -1,7 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/about/", "/experience/", "/essays/", "/essays/sample-essay/", "/wip/"];
+const pages = [
+  "/",
+  "/about/",
+  "/experience/",
+  "/essays/",
+  "/essays/sample-essay/",
+  "/wip/",
+  "/stepwise/",
+];
 
 test.describe("home", () => {
   test("shows the hero, projects, and now", async ({ page }) => {
@@ -24,6 +32,16 @@ test.describe("home", () => {
     await expect(page).toHaveURL("/about/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("About me");
     await expect(page.getByText(/I'm a senior studying computer science/)).toBeVisible();
+  });
+
+  test("Stepwise leads to its page, which links out to the live app", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: /^Stepwise/ }).click();
+    await expect(page).toHaveURL("/stepwise/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Stepwise");
+    const open = page.getByRole("link", { name: /Open Stepwise/ });
+    await expect(open).toHaveAttribute("href", "https://stepwise.nilaygautam.com");
+    await expect(open).toHaveAttribute("target", "_blank");
   });
 
   test("placeholder project leads to the work in progress page", async ({ page }) => {
@@ -219,6 +237,7 @@ const sharePreviews = [
     type: "article",
     image: "/essays/sample-essay/og.png",
   },
+  { path: "/stepwise/", title: "Stepwise | Nilay Gautam", type: "website", image: "/og.png" },
   {
     path: "/wip/",
     title: "Research script builder | Nilay Gautam",

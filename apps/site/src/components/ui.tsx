@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight } from "./icons";
+import { ArrowRight, ArrowUpRight } from "./icons";
 
 /** Visible section heading. The heading carries the section; no labels or numbers above it. */
 export function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
@@ -75,6 +75,26 @@ export function ButtonLink({
     <Link href={href} className={`${buttonBase} ${buttonVariants[variant]}`}>
       <ButtonContent arrow={arrow}>{children}</ButtonContent>
     </Link>
+  );
+}
+
+/** A button that leaves the site, such as a project's live app. Opens in a new tab. */
+export function ButtonExternal({
+  href,
+  children,
+  variant = "primary",
+}: Omit<ButtonProps, "arrow"> & { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${buttonBase} ${buttonVariants[variant]}`}
+    >
+      {children}
+      <ArrowUpRight className="size-4 transition-transform duration-base ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 
